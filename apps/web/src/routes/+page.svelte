@@ -12,7 +12,7 @@
 	const openComposer = sidebarPreferences.shouldOpenComposer(page.url.search !== '');
 	if (openComposer) sidebarPreferences.requestComposer();
 	$effect(() => {
-		if (!openComposer) void goto(resolveAppPath('/publications'), { replaceState: true });
+		if (!openComposer) void goto(resolveAppPath('/painel'), { replaceState: true });
 	});
 	onNavigate(({ to }) => {
 		if (to?.url.pathname !== '/') sidebarPreferences.leaveComposer();
@@ -21,7 +21,7 @@
 	let handoffSelected = $state(false);
 	$effect(() => {
 		if (workspaceCtx.currentWorkspace && !workspaceCtx.currentWorkspace.can_edit)
-			void goto(resolveAppPath('/publications'), { replaceState: true });
+			void goto(resolveAppPath('/painel'), { replaceState: true });
 	});
 </script>
 

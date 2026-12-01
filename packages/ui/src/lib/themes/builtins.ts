@@ -27,6 +27,7 @@ import { duolingoTheme } from "./builtins/duolingo.js";
 import { ditherTheme, ditherMossTheme } from "./builtins/dither.js";
 import { quizletTheme } from "./builtins/quizlet.js";
 import { calmTheme } from "./builtins/calm.js";
+import { mareTheme } from "./builtins/mare.js";
 
 export const WORKSHOP_FALLBACK_THEME: ThemeManifest = workshopTheme;
 
@@ -58,6 +59,7 @@ export const BUILT_IN_THEMES: readonly ThemeManifest[] = [
   ditherTheme,
   ditherMossTheme,
   calmTheme,
+  mareTheme,
 ];
 
 const builtInThemesById = new Map(BUILT_IN_THEMES.map((item) => [item.id, item]));

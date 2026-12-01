@@ -46,6 +46,7 @@ var builtInOrder = []string{
 	"dither",
 	"dither-moss",
 	"calm",
+	"mare",
 }
 
 func builtInVersion(family BuiltInFamily) int {

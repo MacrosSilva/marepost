@@ -108,3 +108,48 @@
 		background-size: 16px 16px;
 	}
 }
+
+/*
+ * Tema Maré: menu lateral verde-escuro "flutuante" (cantos arredondados, solto
+ * da borda) e cartões com leve efeito de vidro sobre o fundo verde-menta.
+ */
+[data-theme-id='mare'] {
+	@media (min-width: 48rem) {
+		[data-slot='sidebar-container'] {
+			padding: 0.75rem 0 0.75rem 0.75rem;
+			border-inline-end: 0 !important;
+		}
+		[data-slot='sidebar-inner'] {
+			overflow: hidden;
+			border-radius: 1.75rem;
+			box-shadow: 0 24px 48px -28px oklch(0.2 0.05 172 / 0.6);
+		}
+	}
+
+	[data-sidebar='sidebar'] {
+		--foreground: var(--sidebar-foreground);
+		--muted-foreground: color-mix(in oklch, var(--sidebar-foreground) 68%, var(--sidebar));
+		--navigation-hover: color-mix(in oklch, var(--sidebar-foreground) 10%, var(--sidebar));
+		--navigation-active: var(--sidebar-primary);
+		--navigation-active-foreground: var(--sidebar-primary-foreground);
+		--border: color-mix(in oklch, var(--sidebar-foreground) 14%, var(--sidebar));
+		--card: color-mix(in oklch, var(--sidebar-foreground) 7%, var(--sidebar));
+		--card-foreground: var(--sidebar-foreground);
+		--muted: color-mix(in oklch, var(--sidebar-foreground) 9%, var(--sidebar));
+		--accent: color-mix(in oklch, var(--sidebar-foreground) 12%, var(--sidebar));
+		--accent-foreground: var(--sidebar-foreground);
+		--selection: var(--sidebar-primary);
+		--selection-foreground: var(--sidebar-primary-foreground);
+		--action-ordinary: color-mix(in oklch, var(--sidebar-foreground) 9%, var(--sidebar));
+		--action-ordinary-foreground: var(--sidebar-foreground);
+		--action-ordinary-hover: color-mix(in oklch, var(--sidebar-foreground) 14%, var(--sidebar));
+		--action-quiet-foreground: var(--sidebar-foreground);
+		--action-quiet-hover: color-mix(in oklch, var(--sidebar-foreground) 10%, var(--sidebar));
+		--ring: var(--sidebar-foreground);
+	}
+
+	[data-slot='card'] {
+		background: color-mix(in oklch, var(--card) 88%, transparent);
+		backdrop-filter: blur(12px);
+	}
+}

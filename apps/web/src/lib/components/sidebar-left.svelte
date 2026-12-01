@@ -69,6 +69,8 @@
 
 	function navigationIcon(id: PrimaryNavigationItem['id']): ThemeIconRole {
 		switch (id) {
+			case 'dashboard':
+				return 'layout';
 			case 'new':
 				return 'compose';
 			case 'publications':
@@ -94,6 +96,8 @@
 
 	function navigationLabel(id: PrimaryNavigationItem['id']) {
 		switch (id) {
+			case 'dashboard':
+				return 'Painel';
 			case 'new':
 				return m.sidebar_new_post();
 			case 'publications':

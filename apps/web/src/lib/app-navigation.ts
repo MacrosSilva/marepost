@@ -1,5 +1,6 @@
 export type PrimaryNavigationItem = {
 	id:
+		| 'dashboard'
 		| 'new'
 		| 'publications'
 		| 'communications'
@@ -17,6 +18,7 @@ export type PrimaryNavigationItem = {
 };
 
 export type AppRouteFamily =
+	| 'dashboard'
 	| 'ideate'
 	| 'root'
 	| 'publications'
@@ -31,6 +33,7 @@ export type AppRouteFamily =
 	| 'local-editors';
 
 export const appRouteFamilies = {
+	dashboard: ['/painel'],
 	root: ['/'],
 	publications: ['/publications', '/calendar'],
 	communications: ['/inbox', '/grow'],
@@ -55,6 +58,7 @@ export const appRouteFamilies = {
 } satisfies Record<AppRouteFamily, readonly string[]>;
 
 export const primaryNavigation: PrimaryNavigationItem[] = [
+	{ id: 'dashboard', label: 'Painel', href: '/painel', family: 'dashboard', mobile: false },
 	{ id: 'new', label: 'New post', href: '/', family: 'root', mobile: true },
 	{
 		id: 'publications',
@@ -91,7 +95,7 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
 	{ id: 'settings', label: 'Settings', href: '/settings', family: 'settings', mobile: false }
 ];
 
-const overviewNavigationIds = ['publications', 'communications', 'analytics'] as const;
+const overviewNavigationIds = ['dashboard', 'publications', 'communications', 'analytics'] as const;
 const makeNavigationIds = ['ideate', 'studio', 'media', 'workflows'] as const;
 const mobileNavigationOrder = ['publications', 'new', 'communications'] as const;
 

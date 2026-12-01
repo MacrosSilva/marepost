@@ -13,7 +13,7 @@
 	import AccountPreferencesMenu from './account-preferences-menu.svelte';
 	const destinations = $derived(
 		primaryNavigation.filter((item) =>
-			['analytics', 'ideate', 'studio', 'media', 'workflows', 'accounts', 'settings'].includes(
+			['dashboard', 'analytics', 'ideate', 'studio', 'media', 'workflows', 'accounts', 'settings'].includes(
 				item.id
 			)
 		)
@@ -22,6 +22,8 @@
 
 	function itemIcon(id: PrimaryNavigationItem['id']): ThemeIconRole {
 		switch (id) {
+			case 'dashboard':
+				return 'layout';
 			case 'analytics':
 				return 'analytics';
 			case 'ideate':
@@ -41,6 +43,8 @@
 
 	function itemLabel(id: PrimaryNavigationItem['id']) {
 		switch (id) {
+			case 'dashboard':
+				return 'Painel';
 			case 'analytics':
 				return m.sidebar_analytics();
 			case 'ideate':

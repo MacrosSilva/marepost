@@ -33,6 +33,7 @@ export const THEME_FAMILY_IDS = [
   "dither",
   "dither-moss",
   "calm",
+  "mare",
 ] as const;
 export type ThemeFamilyId = (typeof THEME_FAMILY_IDS)[number];
 
