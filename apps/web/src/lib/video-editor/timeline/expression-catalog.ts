@@ -18,117 +18,117 @@ export interface ExpressionPreset {
 }
 
 const DEFAULT_SCALAR_PRESETS: readonly ExpressionPreset[] = [
-	{ label: 'Add 50', source: 'value + 50', group: 'Adjust', description: 'Add a fixed offset.' },
+	{ label: 'Somar 50', source: 'value + 50', group: 'Adjust', description: 'Soma um valor fixo.' },
 	{
-		label: 'Subtract 50',
+		label: 'Subtrair 50',
 		source: 'value - 50',
 		group: 'Adjust',
-		description: 'Subtract a fixed offset.'
+		description: 'Subtrai um valor fixo.'
 	},
 	{
-		label: 'Double',
+		label: 'Dobrar',
 		source: 'value * 2',
 		group: 'Adjust',
-		description: 'Double the authored value.'
+		description: 'Dobra o valor definido.'
 	},
 	{
-		label: 'Half',
+		label: 'Metade',
 		source: 'value * 0.5',
 		group: 'Adjust',
-		description: 'Halve the authored value.'
+		description: 'Divide o valor definido por dois.'
 	},
 	{
-		label: 'Clamp 0–100',
+		label: 'Limitar entre 0 e 100',
 		source: 'clamp(value, 0, 100)',
 		group: 'Adjust',
-		description: 'Keep the result between 0 and 100.'
+		description: 'Mantém o resultado entre 0 e 100.'
 	},
 	{
-		label: 'Gentle oscillation',
+		label: 'Oscilação suave',
 		source: 'value + sin(time * 6.283) * 20',
 		group: 'Motion',
-		description: 'Move smoothly around the authored value once per second.'
+		description: 'Oscila suavemente em torno do valor definido, uma vez por segundo.'
 	},
 	{
-		label: 'Fast oscillation',
+		label: 'Oscilação rápida',
 		source: 'value + sin(time * 12.566) * 10',
 		group: 'Motion',
-		description: 'A smaller two-cycle-per-second oscillation.'
+		description: 'Uma oscilação menor, com dois ciclos por segundo.'
 	},
 	{
-		label: 'Positive bounce',
+		label: 'Quique para cima',
 		source: 'value + abs(sin(time * 6.283)) * 20',
 		group: 'Motion',
-		description: 'Bounce above the authored value.'
+		description: 'Quica acima do valor definido.'
 	},
 	{
-		label: 'Increase over time',
+		label: 'Aumentar com o tempo',
 		source: 'value + time * 20',
 		group: 'Timing',
-		description: 'Add 20 units per second.'
+		description: 'Soma 20 unidades por segundo.'
 	},
 	{
-		label: 'Increase by frame',
+		label: 'Aumentar por quadro',
 		source: 'value + frame * 2',
 		group: 'Timing',
-		description: 'Add two units for each composition frame.'
+		description: 'Soma duas unidades a cada quadro da composição.'
 	},
 	{
-		label: 'Blend toward 100',
+		label: 'Ir até 100',
 		source: 'lerp(value, 100, clamp(time / 2, 0, 1))',
 		group: 'Timing',
-		description: 'Blend toward 100 during the first two seconds.'
+		description: 'Vai até 100 nos dois primeiros segundos.'
 	}
 ];
 
 const POSITION_PRESETS: readonly ExpressionPreset[] = [
 	{
-		label: 'Offset right',
+		label: 'Deslocar para a direita',
 		source: 'value + [100, 0]',
 		group: 'Adjust',
-		description: 'Move 100 px right.'
+		description: 'Move 100 px para a direita.'
 	},
 	{
-		label: 'Offset down',
+		label: 'Deslocar para baixo',
 		source: 'value + [0, 100]',
 		group: 'Adjust',
-		description: 'Move 100 px down.'
+		description: 'Move 100 px para baixo.'
 	},
 	{
-		label: 'Horizontal drift',
+		label: 'Balanço horizontal',
 		source: 'value + [sin(time * 6.283) * 50, 0]',
 		group: 'Motion',
-		description: 'Drift left and right once per second.'
+		description: 'Vai para a esquerda e para a direita uma vez por segundo.'
 	},
 	{
-		label: 'Vertical bob',
+		label: 'Balanço vertical',
 		source: 'value + [0, sin(time * 6.283) * 50]',
 		group: 'Motion',
-		description: 'Bob vertically once per second.'
+		description: 'Sobe e desce uma vez por segundo.'
 	},
 	{
-		label: 'Circular orbit',
+		label: 'Órbita circular',
 		source: 'value + [cos(time * 6.283) * 100, sin(time * 6.283) * 100]',
 		group: 'Motion',
-		description: 'Orbit around the authored position.'
+		description: 'Gira em torno da posição definida.'
 	},
 	{
-		label: 'Elliptical orbit',
+		label: 'Órbita elíptica',
 		source: 'value + [cos(time * 6.283) * 140, sin(time * 6.283) * 60]',
 		group: 'Motion',
-		description: 'Follow a wide elliptical orbit.'
+		description: 'Segue uma órbita elíptica larga.'
 	},
 	{
-		label: 'Positive bounce',
+		label: 'Quique para cima',
 		source: 'value + [0, abs(sin(time * 6.283)) * 80]',
 		group: 'Motion',
-		description: 'Bounce downward from the authored position.'
+		description: 'Quica para baixo a partir da posição definida.'
 	},
 	{
-		label: 'Glide toward origin',
+		label: 'Deslizar até a origem',
 		source: 'lerp(value, [0, 0], clamp(time / 2, 0, 1))',
 		group: 'Timing',
-		description: 'Blend toward the composition origin over two seconds.'
+		description: 'Desliza até a origem da composição em dois segundos.'
 	}
 ];
 
@@ -140,232 +140,232 @@ const ANCHOR_PRESETS: readonly ExpressionPreset[] = POSITION_PRESETS.map((preset
 
 const SCALE_PRESETS: readonly ExpressionPreset[] = [
 	{
-		label: 'Enlarge 10%',
+		label: 'Aumentar 10%',
 		source: 'value * 1.1',
 		group: 'Adjust',
-		description: 'Scale both axes up by 10%.'
+		description: 'Aumenta os dois eixos em 10%.'
 	},
 	{
-		label: 'Shrink 10%',
+		label: 'Diminuir 10%',
 		source: 'value * 0.9',
 		group: 'Adjust',
-		description: 'Scale both axes down by 10%.'
+		description: 'Diminui os dois eixos em 10%.'
 	},
 	{
-		label: 'Reset to 100%',
+		label: 'Voltar a 100%',
 		source: '[100, 100]',
 		group: 'Adjust',
-		description: 'Return both axes to 100%.'
+		description: 'Volta os dois eixos para 100%.'
 	},
 	{
-		label: 'Gentle breathe',
+		label: 'Respiração suave',
 		source: 'value * (1 + sin(time * 6.283) * 0.05)',
 		group: 'Motion',
-		description: 'A subtle one-cycle-per-second scale pulse.'
+		description: 'Uma pulsação de tamanho sutil, um ciclo por segundo.'
 	},
 	{
-		label: 'Strong pulse',
+		label: 'Pulsação forte',
 		source: 'value * (1 + sin(time * 6.283) * 0.15)',
 		group: 'Motion',
-		description: 'A pronounced scale pulse.'
+		description: 'Uma pulsação de tamanho marcante.'
 	},
 	{
-		label: 'Positive pulse',
+		label: 'Pulsação para cima',
 		source: 'value * (1 + abs(sin(time * 6.283)) * 0.15)',
 		group: 'Motion',
-		description: 'Pulse above the authored scale without shrinking.'
+		description: 'Pulsa acima do tamanho definido, sem diminuir.'
 	},
 	{
-		label: 'Alternating axes',
+		label: 'Eixos alternados',
 		source: 'value * [1 + sin(time * 6.283) * 0.1, 1 + cos(time * 6.283) * 0.1]',
 		group: 'Motion',
-		description: 'Alternate the X and Y scale axes.'
+		description: 'Alterna o tamanho entre os eixos X e Y.'
 	},
 	{
-		label: 'Grow over time',
+		label: 'Crescer com o tempo',
 		source: 'value * (1 + time * 0.05)',
 		group: 'Timing',
-		description: 'Grow by 5% of the authored scale per second.'
+		description: 'Cresce 5% do tamanho definido por segundo.'
 	},
 	{
-		label: 'Settle toward 100%',
+		label: 'Acomodar em 100%',
 		source: 'lerp(value, [100, 100], clamp(time / 2, 0, 1))',
 		group: 'Timing',
-		description: 'Blend both axes toward 100% over two seconds.'
+		description: 'Leva os dois eixos a 100% em dois segundos.'
 	}
 ];
 
 const ROTATION_PRESETS: readonly ExpressionPreset[] = [
 	{
-		label: 'Quarter turn',
+		label: 'Um quarto de volta',
 		source: 'value + 90',
 		group: 'Adjust',
-		description: 'Add 90 degrees.'
+		description: 'Soma 90 graus.'
 	},
 	{
-		label: 'Half turn',
+		label: 'Meia volta',
 		source: 'value + 180',
 		group: 'Adjust',
-		description: 'Add 180 degrees.'
+		description: 'Soma 180 graus.'
 	},
 	{
-		label: 'Reverse',
+		label: 'Inverter',
 		source: '-value',
 		group: 'Adjust',
-		description: 'Reverse the authored angle.'
+		description: 'Inverte o ângulo definido.'
 	},
 	{
-		label: 'Clockwise spin',
+		label: 'Girar no sentido horário',
 		source: 'value + time * 45',
 		group: 'Motion',
-		description: 'Rotate clockwise at 45° per second.'
+		description: 'Gira no sentido horário a 45° por segundo.'
 	},
 	{
-		label: 'Fast spin',
+		label: 'Giro rápido',
 		source: 'value + time * 180',
 		group: 'Motion',
-		description: 'Rotate clockwise at 180° per second.'
+		description: 'Gira no sentido horário a 180° por segundo.'
 	},
 	{
-		label: 'Counter-clockwise',
+		label: 'Sentido anti-horário',
 		source: 'value - time * 45',
 		group: 'Motion',
-		description: 'Rotate counter-clockwise at 45° per second.'
+		description: 'Gira no sentido anti-horário a 45° por segundo.'
 	},
 	{
-		label: 'Gentle swing',
+		label: 'Balanço suave',
 		source: 'value + sin(time * 6.283) * 15',
 		group: 'Motion',
-		description: 'Swing 15° around the authored angle.'
+		description: 'Balança 15° em torno do ângulo definido.'
 	},
 	{
-		label: 'Fast wobble',
+		label: 'Tremida rápida',
 		source: 'value + sin(time * 18.849) * 6',
 		group: 'Motion',
-		description: 'A small three-cycle-per-second wobble.'
+		description: 'Uma tremida pequena, três ciclos por segundo.'
 	},
 	{
-		label: 'Rotate by frame',
+		label: 'Girar por quadro',
 		source: 'value + frame * 2',
 		group: 'Timing',
-		description: 'Add two degrees per composition frame.'
+		description: 'Soma dois graus a cada quadro da composição.'
 	}
 ];
 
 const OPACITY_PRESETS: readonly ExpressionPreset[] = [
 	{
-		label: 'Half opacity',
+		label: 'Metade da opacidade',
 		source: 'value * 0.5',
 		group: 'Adjust',
-		description: 'Halve the authored opacity.'
+		description: 'Divide a opacidade definida por dois.'
 	},
 	{
-		label: 'Invert opacity',
+		label: 'Inverter opacidade',
 		source: '1 - value',
 		group: 'Adjust',
-		description: 'Invert a normalized opacity value.'
+		description: 'Inverte um valor de opacidade entre 0 e 1.'
 	},
 	{
-		label: 'Clamp valid range',
+		label: 'Limitar à faixa válida',
 		source: 'clamp(value, 0, 1)',
 		group: 'Adjust',
-		description: 'Keep opacity between 0 and 1.'
+		description: 'Mantém a opacidade entre 0 e 1.'
 	},
 	{
-		label: 'Gentle pulse',
+		label: 'Pulsação suave',
 		source: 'clamp(value + sin(time * 6.283) * 0.2, 0, 1)',
 		group: 'Motion',
-		description: 'Pulse opacity gently once per second.'
+		description: 'Pulsa a opacidade suavemente uma vez por segundo.'
 	},
 	{
-		label: 'Strong pulse',
+		label: 'Pulsação forte',
 		source: 'clamp(value + sin(time * 6.283) * 0.4, 0, 1)',
 		group: 'Motion',
-		description: 'Pulse opacity strongly once per second.'
+		description: 'Pulsa a opacidade com força uma vez por segundo.'
 	},
 	{
-		label: 'Soft blink',
+		label: 'Piscar suave',
 		source: 'abs(sin(time * 3.142))',
 		group: 'Motion',
-		description: 'Fade between transparent and opaque every two seconds.'
+		description: 'Alterna entre transparente e opaco a cada dois segundos.'
 	},
 	{
-		label: 'Rapid blink',
+		label: 'Piscar rápido',
 		source: 'abs(sin(time * 12.566))',
 		group: 'Motion',
-		description: 'Fade rapidly between transparent and opaque.'
+		description: 'Alterna rapidamente entre transparente e opaco.'
 	},
 	{
-		label: 'Fade out',
+		label: 'Sumir aos poucos',
 		source: 'clamp(value - time * 0.25, 0, 1)',
 		group: 'Timing',
-		description: 'Reduce opacity by 0.25 per second.'
+		description: 'Reduz a opacidade em 0,25 por segundo.'
 	},
 	{
-		label: 'Fade in',
+		label: 'Aparecer aos poucos',
 		source: 'clamp(value + time * 0.25, 0, 1)',
 		group: 'Timing',
-		description: 'Increase opacity by 0.25 per second.'
+		description: 'Aumenta a opacidade em 0,25 por segundo.'
 	}
 ];
 
 const PERCENT_PRESETS: readonly ExpressionPreset[] = [
 	{
-		label: 'Clamp 0–100',
+		label: 'Limitar entre 0 e 100',
 		source: 'clamp(value, 0, 100)',
 		group: 'Adjust',
-		description: 'Keep the value in a percentage-like range.'
+		description: 'Mantém o valor numa faixa de porcentagem.'
 	},
 	{
-		label: 'Half',
+		label: 'Metade',
 		source: 'value * 0.5',
 		group: 'Adjust',
-		description: 'Halve the authored value.'
+		description: 'Divide o valor definido por dois.'
 	},
 	{
-		label: 'Gentle pulse',
+		label: 'Pulsação suave',
 		source: 'clamp(value + sin(time * 6.283) * 15, 0, 100)',
 		group: 'Motion',
-		description: 'Pulse within the 0–100 range.'
+		description: 'Pulsa dentro da faixa de 0 a 100.'
 	},
 	{
-		label: 'Full ping-pong',
+		label: 'Vaivém completo',
 		source: 'abs(sin(time * 3.142)) * 100',
 		group: 'Motion',
-		description: 'Travel smoothly between 0 and 100.'
+		description: 'Vai e volta suavemente entre 0 e 100.'
 	},
 	{
-		label: 'Reveal over time',
+		label: 'Revelar com o tempo',
 		source: 'clamp(value + time * 20, 0, 100)',
 		group: 'Timing',
-		description: 'Increase by 20 per second, capped at 100.'
+		description: 'Aumenta 20 por segundo, até no máximo 100.'
 	}
 ];
 
 const OFFSET_PRESETS: readonly ExpressionPreset[] = [
 	{
-		label: 'Quarter turn',
+		label: 'Um quarto de volta',
 		source: 'value + 90',
 		group: 'Adjust',
-		description: 'Add a 90° path offset.'
+		description: 'Desloca o caminho em 90°.'
 	},
 	{
-		label: 'Continuous spin',
+		label: 'Giro contínuo',
 		source: 'value + time * 90',
 		group: 'Motion',
-		description: 'Rotate the path offset at 90° per second.'
+		description: 'Gira o deslocamento do caminho a 90° por segundo.'
 	},
 	{
-		label: 'Fast spin',
+		label: 'Giro rápido',
 		source: 'value + time * 360',
 		group: 'Motion',
-		description: 'Rotate the path offset once per second.'
+		description: 'Gira o deslocamento do caminho uma vez por segundo.'
 	},
 	{
-		label: 'Gentle swing',
+		label: 'Balanço suave',
 		source: 'value + sin(time * 6.283) * 45',
 		group: 'Motion',
-		description: 'Swing the path offset by 45°.'
+		description: 'Balança o deslocamento do caminho em 45°.'
 	}
 ];
 
@@ -395,10 +395,10 @@ export function getExpressionPresets(
 }
 
 export const EXPRESSION_GUIDE_SECTIONS = [
-	{ id: 'basics', label: 'Basics' },
-	{ id: 'functions', label: 'Functions' },
-	{ id: 'references', label: 'References' },
-	{ id: 'errors', label: 'Errors' }
+	{ id: 'basics', label: 'Básico' },
+	{ id: 'functions', label: 'Funções' },
+	{ id: 'references', label: 'Referências' },
+	{ id: 'errors', label: 'Erros' }
 ] as const;
 
 export type ExpressionGuideSectionId = (typeof EXPRESSION_GUIDE_SECTIONS)[number]['id'];
@@ -414,95 +414,95 @@ export const EXPRESSION_GUIDE_ITEMS = {
 		{
 			title: 'Current value',
 			syntax: 'value',
-			description: 'The property value before this expression.'
+			description: 'O valor da propriedade antes desta expressão.'
 		},
-		{ title: 'Seconds', syntax: 'time', description: 'Composition time in seconds.' },
-		{ title: 'Frame', syntax: 'frame', description: 'The current composition frame.' },
+		{ title: 'Seconds', syntax: 'time', description: 'Tempo da composição em segundos.' },
+		{ title: 'Frame', syntax: 'frame', description: 'O quadro atual da composição.' },
 		{
 			title: 'Arithmetic',
 			syntax: '+  -  *  /',
-			description: 'Combine scalar or matching vector values.'
+			description: 'Combina números ou vetores do mesmo formato.'
 		},
 		{
 			title: 'Vector',
 			syntax: '[x, y]',
-			description: 'A two-axis value for Position, Scale, or Anchor.'
+			description: 'Um valor de dois eixos para Posição, Escala ou Âncora.'
 		}
 	],
 	functions: [
 		{
 			title: 'Sine / cosine',
 			syntax: 'sin(x)  cos(x)',
-			description: 'Smooth repeating motion. One cycle is about 6.283 radians.'
+			description: 'Movimento suave que se repete. Um ciclo tem cerca de 6,283 radianos.'
 		},
 		{
 			title: 'Absolute',
 			syntax: 'abs(x)',
-			description: 'Turn negative values positive; useful for bounces.'
+			description: 'Transforma valores negativos em positivos; útil para quiques.'
 		},
 		{
 			title: 'Minimum / maximum',
 			syntax: 'min(a, b)  max(a, b)',
-			description: 'Choose the lower or higher value.'
+			description: 'Escolhe o menor ou o maior valor.'
 		},
 		{
 			title: 'Clamp',
 			syntax: 'clamp(x, min, max)',
-			description: 'Keep a result inside a range.'
+			description: 'Mantém um resultado dentro de uma faixa.'
 		},
 		{
 			title: 'Interpolate',
 			syntax: 'lerp(from, to, amount)',
-			description: 'Blend between values; amount 0–1 stays between them.'
+			description: 'Mistura valores; uma quantidade de 0 a 1 fica entre eles.'
 		}
 	],
 	references: [
 		{
 			title: 'Property reference',
 			syntax: 'prop("layer-id", "property")',
-			description: 'Read a compatible property from a layer.'
+			description: 'Lê uma propriedade compatível de uma camada.'
 		},
 		{
 			title: 'Pick property',
 			syntax: 'Pick property',
-			description: 'Click the picker, then choose a highlighted property row.'
+			description: 'Clique no seletor e escolha uma linha de propriedade destacada.'
 		},
 		{
 			title: 'Add an offset',
 			syntax: 'prop("…", "x") + 50',
-			description: 'References can participate in normal arithmetic.'
+			description: 'Referências podem entrar em contas normais.'
 		},
 		{
 			title: 'Value types',
 			syntax: 'scalar ↔ scalar  ·  vector ↔ vector',
-			description: 'References must return the same value shape as the target.'
+			description: 'Referências precisam devolver o mesmo formato de valor do destino.'
 		}
 	],
 	errors: [
 		{
 			title: 'Wrong value type',
 			syntax: '[x, y] vs number',
-			description: 'A scalar property cannot return a vector, and vice versa.'
+			description: 'Uma propriedade numérica não pode devolver um vetor, e vice-versa.'
 		},
 		{
 			title: 'Unavailable reference',
 			syntax: 'prop("…", "…")',
-			description: 'The referenced layer or property no longer exists.'
+			description: 'A camada ou propriedade referenciada não existe mais.'
 		},
 		{
 			title: 'Division by zero',
 			syntax: 'value / 0',
-			description: 'The previous value is kept and Apply stays disabled.'
+			description: 'O valor anterior é mantido e Aplicar fica desativado.'
 		},
 		{
 			title: 'Unknown name',
 			syntax: 'noise(time)',
-			description: 'Only the names and functions listed here are supported.'
+			description: 'Só os nomes e funções listados aqui são aceitos.'
 		},
 		{
 			title: 'Invalid draft',
 			syntax: 'Apply disabled',
-			description: 'Fix the inline error or Cancel without changing the saved expression.'
+			description: 'Corrija o erro indicado ou Cancele sem mudar a expressão salva.'
 		}
 	]
 } satisfies Record<ExpressionGuideSectionId, readonly ExpressionGuideItem[]>;

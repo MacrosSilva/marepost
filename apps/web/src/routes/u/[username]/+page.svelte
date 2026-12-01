@@ -54,7 +54,7 @@
 				: ''
 	);
 	const profileName = $derived(profile?.display_name || profile?.username || 'MaréPost');
-	const title = $derived(profile ? `${profileName} (@${profile.username})` : 'Public profile');
+	const title = $derived(profile ? `${profileName} (@${profile.username})` : 'Perfil público');
 	const activityCells = $derived.by<ActivityCell[]>(() => {
 		const days = profile?.activity ?? [];
 		if (days.length === 0) return [];
@@ -152,8 +152,8 @@
 	<meta
 		name="description"
 		content={profile
-			? `See ${profileName}'s public publishing profile on MaréPost.`
-			: 'Public MaréPost publishing profile.'}
+			? `Veja o perfil público de publicações de ${profileName} no MaréPost.`
+			: 'Perfil público de publicações no MaréPost.'}
 	/>
 	<meta name="robots" content={profile ? 'index, follow' : 'noindex'} />
 </svelte:head>
@@ -222,7 +222,7 @@
 					<h1 data-theme-type="title" data-app-title class="mt-4 text-balance">
 						{m.public_profile_unavailable_body()}
 					</h1>
-					<Button href={resolve('/' as const)} class="mt-8">Visit MaréPost</Button>
+					<Button href={resolve('/' as const)} class="mt-8">Conhecer o MaréPost</Button>
 				</div>
 			</div>
 		{:else if loadState === 'error'}
@@ -282,26 +282,26 @@
 			</section>
 
 			{#if showsActivity}
-				<section class="mt-6 overflow-hidden rounded-xl border" aria-label="Publishing statistics">
+				<section class="mt-6 overflow-hidden rounded-xl border" aria-label="Estatísticas de publicação">
 					<dl class="profile-stats grid grid-cols-2 sm:grid-cols-5">
 						<div>
-							<dt>Lifetime posts</dt>
+							<dt>Posts no total</dt>
 							<dd>{formatNumber(profile.lifetime_posts ?? 0)}</dd>
 						</div>
 						<div>
-							<dt>Peak posts</dt>
+							<dt>Recorde de posts</dt>
 							<dd>{plural(profile.peak_posts ?? 0, 'post')}</dd>
 						</div>
 						<div>
-							<dt>Active days</dt>
+							<dt>Dias ativos</dt>
 							<dd>{formatNumber(profile.active_days ?? 0)}</dd>
 						</div>
 						<div>
-							<dt>Current streak</dt>
+							<dt>Sequência atual</dt>
 							<dd>{plural(profile.current_streak ?? 0, 'day')}</dd>
 						</div>
 						<div>
-							<dt>Longest streak</dt>
+							<dt>Maior sequência</dt>
 							<dd>{plural(profile.longest_streak ?? 0, 'day')}</dd>
 						</div>
 					</dl>
@@ -321,7 +321,7 @@
 							</p>
 						{/if}
 					</div>
-					<p class="sr-only">One square per day. Stronger color means more publications.</p>
+					<p class="sr-only">Um quadrado por dia. Cor mais forte significa mais publicações.</p>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need this scroll region to reach older activity dates.) -->
 					<div
 						class="activity-scroll focus-ring mt-4 overflow-x-auto rounded-sm pb-2"
@@ -369,11 +369,11 @@
 			{#if showsPlatforms || showsWorkspaces}
 				<section
 					class="mt-8 grid gap-8 border-t pt-6 md:grid-cols-2"
-					aria-label="Publishing insights"
+					aria-label="Resumo das publicações"
 				>
 					{#if showsPlatforms}
 						<div>
-							<h2 class="text-base font-semibold">Most used platforms</h2>
+							<h2 class="text-base font-semibold">Plataformas mais usadas</h2>
 							{#if topPlatforms.length}
 								<ul class="mt-2">
 									{#each topPlatforms as platform (platform.key)}
@@ -397,7 +397,7 @@
 					{/if}
 					{#if showsWorkspaces}
 						<div>
-							<h2 class="text-base font-semibold">Most active workspaces</h2>
+							<h2 class="text-base font-semibold">Espaços de trabalho mais ativos</h2>
 							{#if topWorkspaces.length}
 								<ul class="mt-2">
 									{#each topWorkspaces as workspace (workspace.key)}
@@ -410,7 +410,7 @@
 									{/each}
 								</ul>
 							{:else}
-								<p class="mt-5 text-sm text-muted-foreground">No public workspace activity yet.</p>
+								<p class="mt-5 text-sm text-muted-foreground">Ainda não há atividade pública nos espaços de trabalho.</p>
 							{/if}
 						</div>
 					{/if}

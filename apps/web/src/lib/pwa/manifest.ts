@@ -5,7 +5,7 @@ export const appManifest = {
 	scope: '/',
 	name: 'MaréPost',
 	short_name: 'MaréPost',
-	description: 'Schedule and publish content across multiple social platforms.',
+	description: 'Agende e publique conteúdo em várias redes sociais.',
 	theme_color: '#14365c',
 	background_color: '#faf9f7',
 	display: 'standalone',

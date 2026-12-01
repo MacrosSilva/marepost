@@ -500,7 +500,7 @@
 							{@const groupPresets = targetPresets.filter((preset) => preset.group === group)}
 							{#if groupPresets.length > 0}
 								<div class="preset-group">
-									<span>{group}</span>
+									<span>{({ Adjust: 'Ajustar', Motion: 'Movimento', Timing: 'Tempo' } as Record<string, string>)[group] ?? group}</span>
 									<div>
 										{#each groupPresets as preset}
 											<button

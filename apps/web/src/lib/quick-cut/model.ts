@@ -159,7 +159,7 @@ export function validateSegment(
 		errors.push({
 			segmentId: segment.id,
 			kind: 'invalid_time',
-			message: 'Start and end must be finite numbers.'
+			message: 'Início e fim precisam ser números válidos.'
 		});
 		return errors;
 	}
@@ -167,28 +167,28 @@ export function validateSegment(
 		errors.push({
 			segmentId: segment.id,
 			kind: 'start_negative',
-			message: 'Start time cannot be negative.'
+			message: 'O início não pode ser negativo.'
 		});
 	}
 	if (segment.end > duration + 0.001) {
 		errors.push({
 			segmentId: segment.id,
 			kind: 'end_beyond_duration',
-			message: 'End time is beyond the source duration.'
+			message: 'O fim passa da duração do vídeo.'
 		});
 	}
 	if (segment.end <= segment.start) {
 		errors.push({
 			segmentId: segment.id,
 			kind: 'end_not_after_start',
-			message: 'End must be after start.'
+			message: 'O fim precisa vir depois do início.'
 		});
 	}
 	if (segment.end - segment.start < MIN_SEGMENT_DURATION_SECONDS) {
 		errors.push({
 			segmentId: segment.id,
 			kind: 'zero_length',
-			message: 'Segment is too short.'
+			message: 'O trecho é curto demais.'
 		});
 	}
 	return errors;

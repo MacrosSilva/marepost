@@ -281,7 +281,7 @@ async function uploadViaDirectSession(
 	onProgress?: (progress: VideoPreparationProgress) => void,
 	signal?: AbortSignal
 ): Promise<MediaUploadResult> {
-	onProgress?.({ stage: 'uploading', fraction: 0, message: 'Starting upload' });
+	onProgress?.({ stage: 'uploading', fraction: 0, message: 'Iniciando envio' });
 	const sessionResp = await withUploadRetry(() =>
 		fetch(apiURL('/media/upload-session'), {
 			method: 'POST',
@@ -297,7 +297,7 @@ async function uploadViaDirectSession(
 
 	const session = parseUploadSessionResponse(await sessionResp.json());
 	if (session.deduped) {
-		onProgress?.({ stage: 'finalizing', fraction: 1, message: 'Existing media reused' });
+		onProgress?.({ stage: 'finalizing', fraction: 1, message: 'Mídia já existente reaproveitada' });
 		const dedupedResult: MediaUploadResult = {
 			id: session.media_id,
 			mime_type: file.type || 'application/octet-stream',
@@ -331,7 +331,7 @@ async function uploadViaDirectSession(
 			uploadHeaders,
 			file,
 			uploadRequest.withCredentials,
-			(fraction) => onProgress?.({ stage: 'uploading', fraction, message: 'Uploading video' }),
+			(fraction) => onProgress?.({ stage: 'uploading', fraction, message: 'Enviando vídeo' }),
 			signal
 		)
 	);
@@ -339,7 +339,7 @@ async function uploadViaDirectSession(
 	onProgress?.({
 		stage: 'finalizing',
 		fraction: 0,
-		message: 'Finalizing upload',
+		message: 'Finalizando envio',
 		indeterminate: true
 	});
 	const completeResp = await withUploadRetry(() =>
@@ -385,11 +385,11 @@ async function uploadViaMultipart(
 		formData.append('stock_provenance', JSON.stringify(metadata.stockProvenance));
 	}
 
-	onProgress?.({ stage: 'uploading', fraction: 0, message: 'Starting upload' });
+	onProgress?.({ stage: 'uploading', fraction: 0, message: 'Iniciando envio' });
 	const response = await uploadFormWithProgress(
 		apiURL('/media/upload'),
 		formData,
-		(fraction) => onProgress?.({ stage: 'uploading', fraction, message: 'Uploading video' }),
+		(fraction) => onProgress?.({ stage: 'uploading', fraction, message: 'Enviando vídeo' }),
 		signal
 	);
 	return waitForVideoProcessing(workspaceId, response, onProgress, signal);
@@ -584,7 +584,7 @@ async function waitForVideoProcessing(
 		onProgress?.({
 			stage: 'processing',
 			fraction: Math.max(0, Math.min(1, (current.processing_progress ?? 0) / 100)),
-			message: 'Checking video compatibility',
+			message: 'Verificando compatibilidade do vídeo',
 			indeterminate: current.processing_progress == null
 		});
 		await abortableDelay(650, signal);
@@ -604,7 +604,7 @@ async function waitForVideoProcessing(
 		if (!metadata) throw new UploadRequestError('Uploaded video could not be found', 404);
 		current = { ...current, ...metadata };
 		if (metadata.processing_status === 'ready' && metadata.analysis_status === 'ready') {
-			onProgress?.({ stage: 'processing', fraction: 1, message: 'Video is ready' });
+			onProgress?.({ stage: 'processing', fraction: 1, message: 'Vídeo pronto' });
 			return current;
 		}
 		if (metadata.processing_status === 'failed' || metadata.analysis_status === 'failed') {

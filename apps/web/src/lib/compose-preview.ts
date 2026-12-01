@@ -301,7 +301,7 @@ function previewCard(
 	if (quoteURL) {
 		return {
 			kind: 'quote',
-			title: 'Quoted post',
+			title: 'Post citado',
 			description: quoteURL,
 			domain: safeDomain(quoteURL)
 		};

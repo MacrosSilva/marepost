@@ -92,7 +92,7 @@ export function blankImageEditorPage(name = 'Page 1'): ImageEditorPage {
 export function blankImageEditorDocument(preset: ImageEditorPreset): ImageEditorDocument {
 	return {
 		schema_version: IMAGE_EDITOR_SCHEMA_VERSION,
-		title: 'Untitled design',
+		title: 'Design sem título',
 		preset_key: preset.key,
 		width_px: preset.width_px,
 		height_px: preset.height_px,

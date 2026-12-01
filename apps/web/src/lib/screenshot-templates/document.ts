@@ -40,10 +40,10 @@ export function newDocument(templateID: TemplateID): ScreenshotDocument {
 			return {
 				...common,
 				conversation: {
-					name: group ? 'Founders group chat' : 'Angel investor',
-					timestamp: 'Today 10:19 AM',
+					name: group ? 'Grupo dos fundadores' : 'Investidor-anjo',
+					timestamp: 'Hoje 10:19',
 					show_header: true,
-					read_receipt: 'Read 10:21 AM',
+					read_receipt: 'Lida 10:21',
 					self_id: 'me',
 					people: [
 						{ id: 'me', name: 'Me' },
@@ -52,27 +52,27 @@ export function newDocument(templateID: TemplateID): ScreenshotDocument {
 					],
 					messages: group
 						? [
-								{ id: 'a', sender_id: 'me', text: 'We finally shipped it.' },
+								{ id: 'a', sender_id: 'me', text: 'Finalmente lançamos.' },
 								{
 									id: 'b',
 									sender_id: 'alex',
-									text: 'Congrats! How many users?'
+									text: 'Parabéns! Quantos usuários?'
 								},
-								{ id: 'c', sender_id: 'me', text: 'Three. Including us.' },
-								{ id: 'd', sender_id: 'sam', text: 'I made two accounts.' }
+								{ id: 'c', sender_id: 'me', text: 'Três. Contando com a gente.' },
+								{ id: 'd', sender_id: 'sam', text: 'Eu criei duas contas.' }
 							]
 						: [
-								{ id: 'a', sender_id: 'me', text: 'We just hit 10k users.' },
+								{ id: 'a', sender_id: 'me', text: 'Acabamos de chegar a 10 mil usuários.' },
 								{
 									id: 'b',
 									sender_id: 'alex',
-									text: 'Amazing. What’s your revenue?'
+									text: 'Incrível. E a receita?'
 								},
-								{ id: 'c', sender_id: 'me', text: 'We just hit 10k users.' },
+								{ id: 'c', sender_id: 'me', text: 'Acabamos de chegar a 10 mil usuários.' },
 								{
 									id: 'd',
 									sender_id: 'alex',
-									text: 'Read that loud and clear.'
+									text: 'Entendi o recado.'
 								}
 							]
 				}
@@ -82,24 +82,24 @@ export function newDocument(templateID: TemplateID): ScreenshotDocument {
 			return {
 				...common,
 				receipt: {
-					business: 'Sunrise Coffee Co.',
-					address: '415 Mission St, San Francisco',
-					timestamp: 'Sep 26, 2026 · 10:23 AM',
+					business: 'Café Nascer do Sol',
+					address: 'Rua das Flores, 415, São Paulo',
+					timestamp: '26 set. 2026 · 10:23',
 					order: '#4782',
 					currency: 'USD',
 					tax_percent: 8.25,
 					custom_total: '',
-					footer: 'Thanks for supporting a small business.',
+					footer: 'Obrigado por apoiar um pequeno negócio.',
 					items: [
 						{
 							id: 'a',
-							name: 'Double espresso',
+							name: 'Espresso duplo',
 							quantity: 1,
 							amount_cents: 900
 						},
 						{
 							id: 'b',
-							name: 'A very good idea',
+							name: 'Uma ótima ideia',
 							quantity: 1,
 							amount_cents: 1000000
 						}
@@ -110,27 +110,27 @@ export function newDocument(templateID: TemplateID): ScreenshotDocument {
 			return {
 				...common,
 				status_page: {
-					name: 'Startup Status',
-					headline: 'Elevated levels of optimism',
+					name: 'Status da Startup',
+					headline: 'Níveis elevados de otimismo',
 					severity: 'degraded',
 					updates: [
 						{
 							id: 'a',
-							stage: 'Monitoring',
-							text: 'The demo worked. We are monitoring the situation closely.',
-							timestamp: 'Sep 26, 2026 · 10:23 UTC'
+							stage: 'Monitorando',
+							text: 'A demonstração funcionou. Estamos acompanhando a situação de perto.',
+							timestamp: '26 set. 2026 · 10:23 UTC'
 						},
 						{
 							id: 'b',
-							stage: 'Identified',
-							text: 'The issue appears to be a working product.',
-							timestamp: 'Sep 26, 2026 · 10:15 UTC'
+							stage: 'Identificado',
+							text: 'O problema parece ser um produto que funciona.',
+							timestamp: '26 set. 2026 · 10:15 UTC'
 						},
 						{
 							id: 'c',
-							stage: 'Investigating',
-							text: 'We are investigating reports of actual users.',
-							timestamp: 'Sep 26, 2026 · 10:00 UTC'
+							stage: 'Investigando',
+							text: 'Estamos investigando relatos de usuários de verdade.',
+							timestamp: '26 set. 2026 · 10:00 UTC'
 						}
 					]
 				}
@@ -146,7 +146,7 @@ export function receiptTotals(receipt: Receipt) {
 	return { subtotal, tax, total: subtotal + tax };
 }
 export function receiptMoney(amount: number, currency: Receipt['currency']) {
-	return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount / 100);
+	return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(amount / 100);
 }
 export function moveRow<T>(rows: T[], index: number, direction: -1 | 1): T[] {
 	const next = index + direction;

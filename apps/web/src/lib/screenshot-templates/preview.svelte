@@ -171,7 +171,7 @@
 		{:else if status}
 			<div class="status-page">
 				<header>
-					<strong>{status.name}</strong><span class="subscribe">Subscribe to updates</span>
+					<strong>{status.name}</strong><span class="subscribe">Receber atualizações</span>
 				</header>
 				<div
 					class="incident"
