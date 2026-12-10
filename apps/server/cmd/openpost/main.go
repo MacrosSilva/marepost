@@ -1008,6 +1008,9 @@ func main() {
 		PostBuilder:               postBuilder,
 		EditorAgentGenerator:      contentGenerator,
 		EditorAgentModel:          cfg.EditorAgentModel,
+		IdeasChatGenerator:        contentGenerator,
+		IdeasChatModel:            ideasChatModel(cfg),
+		LocalImageURL:             cfg.LocalImageURL,
 		ContentBuilderEnabled:     publicationBuilderApplication != nil,
 		ContentDiscoveryEnabled:   publicationDiscoveryService != nil,
 		PublicationBuilder:        publicationBuilderApplication,
@@ -1592,4 +1595,13 @@ func blueskyPDSRegistryEntries(ctx context.Context, db *bun.DB, providers map[st
 		})
 	}
 	return entries, nil
+}
+
+// ideasChatModel picks the model for the MaréPost Ideias chat; it defaults to
+// the text generation model.
+func ideasChatModel(cfg *config.Config) string {
+	if cfg.IdeasChatModel != "" {
+		return cfg.IdeasChatModel
+	}
+	return cfg.TextGenerationModel
 }

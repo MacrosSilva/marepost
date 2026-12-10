@@ -67,6 +67,8 @@ type Config struct {
 	AIAPIKey                 string
 	AIBaseURL                string
 	FalAPIKey                string
+	IdeasChatModel           string
+	LocalImageURL            string
 	ContentAIProvider        string
 	ContentAIRequireZDR      bool
 	ImageCaptionModel        string
@@ -270,6 +272,8 @@ func Load() *Config {
 		AIAPIKey:                strings.TrimSpace(getEnvWithFallbacks("OPENPOST_AI_API_KEY", "", "OPENROUTER_API_KEY")),
 		AIBaseURL:               strings.TrimSpace(getEnvDefault("OPENPOST_AI_BASE_URL", "")),
 		FalAPIKey:               strings.TrimSpace(getEnvDefault("FAL_KEY", "")),
+		IdeasChatModel:          strings.TrimSpace(getEnvDefault("OPENPOST_IDEAS_CHAT_MODEL", "")),
+		LocalImageURL:           strings.TrimSpace(getEnvDefault("OPENPOST_LOCAL_IMAGE_URL", "")),
 		ContentAIProvider:       strings.TrimSpace(getEnvWithFallbacks("OPENPOST_CONTENT_AI_PROVIDER", "", "OPENPOST_IMAGE_CAPTION_PROVIDER")),
 		ContentAIRequireZDR:     getEnvBoolWithAliases(false, "OPENPOST_CONTENT_AI_REQUIRE_ZDR", "OPENPOST_IMAGE_CAPTION_REQUIRE_ZDR"),
 		ImageCaptionModel:       strings.TrimSpace(getEnvDefault("OPENPOST_IMAGE_CAPTION_MODEL", "openai/gpt-6-luna")),

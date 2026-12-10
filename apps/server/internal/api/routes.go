@@ -89,6 +89,9 @@ type RouteDeps struct {
 	PostBuilder                  postgeneration.Builder
 	EditorAgentGenerator         ai.Generator
 	EditorAgentModel             string
+	IdeasChatGenerator           ai.Generator
+	IdeasChatModel               string
+	LocalImageURL                string
 	ContentBuilderEnabled        bool
 	ContentDiscoveryEnabled      bool
 	PublicationBuilder           *publicationbuilder.Application
@@ -184,6 +187,7 @@ func RegisterHumaRoutes(api huma.API, deps RouteDeps) {
 		deps.MemeProvider,
 		deps.MemeSuggester,
 	).RegisterRoutes(api)
+	handlers.NewIdeasChatHandler(deps.DB, deps.Authenticator, deps.IdeasChatGenerator, deps.IdeasChatModel, deps.LocalImageURL).RegisterRoutes(api)
 	handlers.NewImageEditorHandler(
 		deps.DB,
 		deps.Authenticator,
