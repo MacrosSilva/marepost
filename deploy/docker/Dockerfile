@@ -4,7 +4,7 @@
 FROM frontend_artifact AS frontend-builder
 
 # Build stage for backend
-FROM docker.io/library/golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS backend-builder
+FROM docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS backend-builder
 
 ARG VERSION=dev
 ARG COMMIT=unknown
@@ -37,8 +37,10 @@ LABEL org.opencontainers.image.title="MaréPost" \
       org.opencontainers.image.base.name="docker.io/library/alpine:3.24.4" \
       org.opencontainers.image.base.digest="sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
 
-RUN apk add --no-cache ca-certificates ffmpeg tzdata sqlite \
-    'libcrypto3>=3.5.8-r0' 'libssl3>=3.5.8-r0'
+# MaréPost: apk upgrade traz as correções de segurança do Alpine (busybox,
+# openssl, sqlite, zlib) mesmo quando a imagem base ainda não foi refeita.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache ca-certificates ffmpeg tzdata sqlite
 
 RUN adduser -D -u 1000 openpost
 
