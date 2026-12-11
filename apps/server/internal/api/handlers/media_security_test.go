@@ -185,7 +185,7 @@ func TestMediaUploadRequiresDecodedImagePixels(t *testing.T) {
 		{"validAnimatedGIF", gifData.Bytes(), true, ""},
 		{"validWebP", webpData, true, ""},
 		{"validBMP", bmpData.Bytes(), true, ""},
-		{"validTIFF", tiffData.Bytes(), true, ""},
+		{"rejectedTIFF", tiffData.Bytes(), false, "TIFF images are not supported"},
 		{"validAVIF", avifData, true, ""},
 		{"validICO", icon, true, ""},
 		{"validBitmapICO", bitmapIcon, true, ""},
@@ -204,7 +204,7 @@ func TestMediaUploadRequiresDecodedImagePixels(t *testing.T) {
 			declaredType, expectedType = "image/webp", "image/webp"
 		case "validBMP":
 			declaredType, expectedType = "image/bmp", "image/bmp"
-		case "validTIFF":
+		case "rejectedTIFF":
 			declaredType, expectedType = "image/tiff", "image/tiff"
 		case "validAVIF":
 			declaredType, expectedType = "image/avif", "image/avif"
@@ -212,7 +212,8 @@ func TestMediaUploadRequiresDecodedImagePixels(t *testing.T) {
 			declaredType, expectedType = "image/x-icon", "image/x-icon"
 		}
 		transports := []string{"session", "multipart", "batch"}
-		if !payload.valid {
+		// O upload por MCP guarda TIFF como binário comum, sem passar pelo imaging.
+		if !payload.valid && payload.name != "rejectedTIFF" {
 			transports = append(transports, "stream")
 		}
 		for _, transport := range transports {

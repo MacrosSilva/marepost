@@ -881,7 +881,10 @@ func (h *MediaHandler) processImage(ctx context.Context, content []byte, mediaID
 		img, err = ico.Decode(content)
 	case "image/avif":
 		img, err = avif.Decode(reader)
-	case "image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp", "image/tiff", "image/bmp":
+	case "image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp", "image/bmp":
+		if _, format, cfgErr := image.DecodeConfig(bytes.NewReader(content)); cfgErr == nil && format == "tiff" {
+			return 0, 0, Thumbnails{}, errors.New("unsupported image format")
+		}
 		img, err = imaging.Decode(reader)
 	default:
 		return 0, 0, Thumbnails{}, errors.New("unsupported image format")

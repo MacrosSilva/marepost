@@ -199,7 +199,12 @@ func validateMediaImageContent(mimeType string, content []byte) error {
 	case "image/avif":
 		config, err = avif.DecodeConfig(bytes.NewReader(content))
 	default:
-		config, _, err = image.DecodeConfig(bytes.NewReader(content))
+		var format string
+		config, format, err = image.DecodeConfig(bytes.NewReader(content))
+		if err == nil && format == "tiff" {
+			// GHSA-q7pp-wcgr-pffx: imaging 1.6.2 (sem correção) entra em pânico com TIFF malicioso.
+			return errors.New("TIFF images are not supported")
+		}
 	}
 	if err != nil {
 		return errors.New("image file could not be decoded")
